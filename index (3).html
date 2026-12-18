@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#312e81" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Easy Maths" />
+  <meta name="application-name" content="Easy Maths" />
+  <title>Easy Maths with Chathura</title>
+  <link rel="manifest" href='data:application/manifest+json,{"name":"Easy Maths with Chathura","short_name":"Easy Maths","start_url":"./","display":"standalone","background_color":"#f8fafc","theme_color":"#312e81","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 192 192%27%3E%3Crect width=%27192%27 height=%27192%27 rx=%2740%27 fill=%27%23312e81%27/%3E%3Ctext x=%2750%25%27 y=%2756%25%27 dominant-baseline=%27middle%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-size=%2778%27 font-weight=%27bold%27 fill=%27white%27%3EEM%3C/text%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml"}]}' />
+  <style>
+    :root {
+      --primary: #312e81;
+      --primary-light: #4338ca;
+      --accent: #0ea5e9;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Sinhala", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 12px rgba(49,46,129,0.22);
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .back-btn {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.32);
+      color: #fff;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .back-btn:active { transform: scale(0.96); }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.74rem;
+      opacity: 0.88;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lang-pill {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    .page-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .page-back {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(15,23,42,0.05);
+    }
+    .page-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #334155;
+      text-align: right;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+      border: 1px solid var(--border);
+    }
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .stat-lbl {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(67,56,202,0.14);
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
+    .class-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .class-item h3 { margin: 0 0 4px; font-size: 0.98rem; color: var(--text); }
+    .class-meta { font-size: 0.78rem; color: var(--muted); }
+    .student-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .student-row:last-child { border-bottom: none; }
+    .student-info strong { display: block; font-size: 0.94rem; }
+    .student-info span { font-size: 0.76rem; color: var(--muted); }
+    .toggles { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+    .chip {
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+    .chip.present { background: var(--success-bg); color: var(--success); border-color: #86efac; }
+    .chip.absent { background: var(--danger-bg); color: var(--danger); border-color: #fca5a5; }
+    .chip.paid { background: #dbeafe; color: #1d4ed8; border-color: #93c5fd; }
+    .chip.unpaid { background: var(--warning-bg); color: var(--warning); border-color: #fcd34d; }
+    .collection-box {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .collection-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+    .collection-list-item:last-child { border-bottom: none; }
+    .table-wrap { overflow-x: auto; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f1f5f9; color: var(--primary); font-weight: 700; }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .badge-ok { background: var(--success-bg); color: var(--success); }
+    .badge-no { background: var(--danger-bg); color: var(--danger); }
+    .badge-warn { background: var(--warning-bg); color: var(--warning); }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 50;
+      box-shadow: 0 -2px 10px rgba(15,23,42,0.06);
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      padding: 10px 4px 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .nav-btn.active { color: var(--primary); }
+    .nav-icon { font-size: 1.2rem; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .empty { text-align: center; color: var(--muted); padding: 16px 8px; font-size: 0.85rem; }
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .toast.show { opacity: 1; }
+    @media print {
+      header, .bottom-nav, .no-print, .page-bar { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+      .section { display: block !important; }
+      #tab-classes, #tab-mark, #tab-settings { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="header-left">
+      <button class="back-btn no-print" onclick="goBack()" id="headerBackBtn">← Back</button>
+      <div class="brand">
+        <h1>Easy Maths with Chathura</h1>
+        <p id="subTitle">Easy Maths • Class & Attendance Manager</p>
+      </div>
+    </div>
+    <button class="lang-pill" onclick="toggleLang()" id="langBtn">EN / සිං</button>
+  </div>
+</header>
+
+<main>
+  <!-- Summary Stats -->
+  <div class="stats-grid no-print">
+    <div class="stat-box">
+      <div class="stat-val" id="statClasses">0</div>
+      <div class="stat-lbl" data-i18n="classes">පන්ති (Classes)</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val" id="statStudents">0</div>
+      <div class="stat-lbl" data-i18n="students">ළමුන් (Students)</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val" id="statSessions">0</div>
+      <div class="stat-lbl" data-i18n="sessions">දින (Sessions)</div>
+    </div>
+  </div>
+
+  <!-- TAB 1: CLASSES -->
+  <section id="tab-classes" class="section active">
+    <div class="page-bar">
+      <button class="page-back" onclick="goBack()">← ආපසු (Back)</button>
+      <div class="page-title">1. පන්ති (Classes)</div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span data-i18n="addClassTitle">නව පන්තියක් එක් කරන්න (Add Class Profile)</span></div>
+      <label data-i18n="className">පන්තියේ නම (Class Name)</label>
+      <input type="text" id="clsName" placeholder="උදා: Grade 10 Maths - Polonnaruwa" />
+      <label data-i18n="classDay">දිනය / වේලාව (Schedule)</label>
+      <input type="text" id="clsSchedule" placeholder="උදා: Sat 8.00 AM" />
+      <button class="btn btn-primary" onclick="addClass()" data-i18n="saveClass">+ පන්තිය සාදන්න (Create Class)</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span data-i18n="yourClasses">ඔබේ පන්ති (Your Classes)</span></div>
+      <div id="classList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: ATTENDANCE, STUDENT PAYMENT TICK & CLASS COLLECTION -->
+  <section id="tab-mark" class="section">
+    <div class="page-bar">
+      <button class="page-back" onclick="goBack()">← ආපසු (Back)</button>
+      <div class="page-title">2. ලකුණු & එකතු වූ මුදල්</div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span data-i18n="selectClassMark">පන්තිය, දිනය සහ මාසය තෝරන්න</span></div>
+      <label data-i18n="classLbl">පන්තිය (Class)</label>
+      <select id="markClassSelect" onchange="onMarkClassChange()"></select>
+      <div class="row-2">
+        <div>
+          <label data-i18n="dateLbl">පන්ති දිනය (Class Date)</label>
+          <input type="date" id="markDate" onchange="renderMarkTab()" />
+        </div>
+        <div>
+          <label data-i18n="monthLbl">ගෙවීම් මාසය (Payment Month)</label>
+          <input type="month" id="markMonth" onchange="renderMarkTab()" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Class Total Collection Card (Manual Amount Update per Day or 4-Day Cycle) -->
+    <div class="card collection-box">
+      <div class="card-title" style="color:#312e81;">
+        <span>💰 පන්තියට එකතු වූ මුදල Update කරන්න (Class Total)</span>
+      </div>
+      <p style="font-size:0.78rem; color:#475569; margin:0 0 8px;">
+        එක් එක් ළමයාගේ amount දාන්න අවශ්‍ය නැහැ. දවසකට හෝ දවස් 4ක් සම්පූර්ණ වුණාම මුළු පන්තියෙන් එකතු වුණු ගාණ මෙතැනින් manually update කරන්න.
+      </p>
+      <div class="row-2">
+        <div>
+          <label>දිනය (Date)</label>
+          <input type="date" id="colDate" />
+        </div>
+        <div>
+          <label>එකතු වූ මුදල (Rs.)</label>
+          <input type="number" id="colAmount" placeholder="උදා: 12000" />
+        </div>
+      </div>
+      <label>විස්තරය (Note - Optional)</label>
+      <input type="text" id="colNote" placeholder="උදා: දින 4ක එකතුව / Day 1 Collection" />
+      <button class="btn btn-primary" onclick="saveClassCollection()">💾 මුළු මුදල Database එකට Save කරන්න</button>
+      <div id="recentCollections" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="card" id="addStudentCard">
+      <div class="card-title"><span data-i18n="addStudentTitle">ළමයෙක් එක් කරන්න (Add Student)</span></div>
+      <div class="row-2">
+        <input type="text" id="stuName" placeholder="ළමයාගේ නම (Name)" />
+        <input type="text" id="stuPhone" placeholder="දුරකථන අංකය (Phone)" />
+      </div>
+      <button class="btn btn-primary" onclick="addStudent()" data-i18n="addStuBtn">+ ළමයා එක් කරන්න</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span data-i18n="markListTitle">පැමිණීම & ගෙවීම් Tick (Paid / Unpaid)</span>
+        <button class="btn btn-sm btn-success" onclick="markAllPresent()" data-i18n="allPresent">සැමට Present</button>
+      </div>
+      <div id="studentMarkList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: REPORTS & DATABASE -->
+  <section id="tab-reports" class="section">
+    <div class="page-bar">
+      <button class="page-back" onclick="goBack()">← ආපසු (Back)</button>
+      <div class="page-title">3. වාර්තා (Full Details)</div>
+    </div>
+    <div class="card no-print">
+      <div class="card-title"><span data-i18n="filterTitle">වාර්තා පෙරා බලන්න (Filter Database)</span></div>
+      <label data-i18n="classLbl">පන්තිය (Class)</label>
+      <select id="repClassSelect" onchange="renderReports()"></select>
+      <div class="row-2">
+        <div>
+          <label data-i18n="fromDate">ආරම්භක දිනය (From)</label>
+          <input type="date" id="repFrom" onchange="renderReports()" />
+        </div>
+        <div>
+          <label data-i18n="toDate">අවසාන දිනය (To)</label>
+          <input type="date" id="repTo" onchange="renderReports()" />
+        </div>
+      </div>
+      <label data-i18n="payMonthFilter">ගෙවීම් Tick මාසය (Payment Tick Month)</label>
+      <input type="month" id="repMonth" onchange="renderReports()" />
+      <div class="row-2" style="margin-top:4px;">
+        <button class="btn btn-outline" onclick="exportCSV()">📥 CSV Export</button>
+        <button class="btn btn-accent" onclick="window.print()">🖨️ Print / PDF</button>
+      </div>
+    </div>
+
+    <div class="card" id="reportOutput">
+      <div class="card-title">
+        <span id="repHeaderTitle">Easy Maths with Chathura - Full Report</span>
+      </div>
+      <div id="repSummary" style="font-size:0.84rem; color:#334155; margin-bottom:10px; line-height:1.5;"></div>
+      <div id="repDates" style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;"></div>
+
+      <h4 style="margin:12px 0 6px; font-size:0.9rem; color:var(--primary);">1. එකතු වූ මුදල් වාර්තාව (Total Collections in Date Range)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>දිනය (Date)</th>
+              <th>විස්තරය (Note)</th>
+              <th>මුදල (Rs.)</th>
+            </tr>
+          </thead>
+          <tbody id="repColTbody"></tbody>
+        </table>
+      </div>
+
+      <h4 style="margin:16px 0 6px; font-size:0.9rem; color:var(--primary);">2. ළමයින්ගේ පැමිණීම සහ ගෙවීම් Tick විස්තර (Student Details)</h4>
+      <div class="table-wrap">
+        <table id="repTable">
+          <thead>
+            <tr>
+              <th data-i18n="thName">ළමයාගේ නම</th>
+              <th data-i18n="thAtt">පැමිණීම</th>
+              <th data-i18n="thAttDates">පැමිණි දින</th>
+              <th data-i18n="thPay">ගෙවීම (Tick)</th>
+            </tr>
+          </thead>
+          <tbody id="repTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: BACKUP & SETTINGS -->
+  <section id="tab-settings" class="section">
+    <div class="page-bar">
+      <button class="page-back" onclick="goBack()">← ආපසු (Back)</button>
+      <div class="page-title">4. Backup & Settings</div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span>Data Backup & Restore</span></div>
+      <p style="font-size:0.82rem; color:var(--muted); margin-top:0;">
+        ඔබගේ දත්ත දුරකථනයේ Chrome Local Storage එකේ සුරැකේ. මාසිකව JSON backup එකක් download කර ගන්න.
+      </p>
+      <button class="btn btn-primary" style="margin-bottom:10px;" onclick="downloadBackup()">⬇️ Download Backup (.json)</button>
+      <label>Backup File එක Restore කරන්න:</label>
+      <input type="file" accept=".json" onchange="restoreBackup(event)" />
+    </div>
+    <div class="card">
+      <div class="card-title"><span>Easy Maths with Chathura</span></div>
+      <p style="font-size:0.82rem; color:var(--muted); margin:0;">
+        Short Name: <strong>Easy Maths</strong><br/>
+        Version: 2.0 (Simple Tick + Class Total Collection Database)<br/>
+        Tip: Chrome menu (⋮) → <strong>Add to Home screen</strong> මගින් App එකක් ලෙස Install කරන්න.
+      </p>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav no-print">
+  <button class="nav-btn active" data-tab="classes" onclick="switchTab('classes', this)">
+    <span class="nav-icon">🏫</span>
+    <span data-i18n="navClasses">පන්ති</span>
+  </button>
+  <button class="nav-btn" data-tab="mark" onclick="switchTab('mark', this)">
+    <span class="nav-icon">✅</span>
+    <span data-i18n="navMark">ලකුණු</span>
+  </button>
+  <button class="nav-btn" data-tab="reports" onclick="switchTab('reports', this)">
+    <span class="nav-icon">📊</span>
+    <span data-i18n="navReports">වාර්තා</span>
+  </button>
+  <button class="nav-btn" data-tab="settings" onclick="switchTab('settings', this)">
+    <span class="nav-icon">⚙️</span>
+    <span data-i18n="navSettings">Backup</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const DB_KEY = 'easy_maths_chathura_db_v1';
+  let lang = 'si';
+  let currentTab = 'classes';
+  let tabHistory = ['classes'];
+
+  let db = JSON.parse(localStorage.getItem(DB_KEY) || 'null') || {
+    classes: [],
+    students: {},     // { classId: [{ id, name, phone }] }
+    attendance: {},   // { classId: { "YYYY-MM-DD": { studentId: true/false } } }
+    payments: {},     // { classId: { "YYYY-MM": { studentId: true/false } } }
+    collections: {}   // { classId: [{ id, date, amount, note }] }
+  };
+  db.collections = db.collections || {};
+
+  function saveDB() {
+    localStorage.setItem(DB_KEY, JSON.stringify(db));
+    updateStats();
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+
+  function todayStr() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function monthStr() {
+    return new Date().toISOString().slice(0, 7);
+  }
+
+  function isStudentPaid(val) {
+    if (!val) return false;
+    if (typeof val === 'boolean') return val;
+    if (typeof val === 'object') return val.status === 'paid' || val.status === 'partial' || (parseFloat(val.amount || 0) > 0);
+    return false;
+  }
+
+  function switchTab(name, btn, pushHistory = true) {
+    currentTab = name;
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-tab') === name);
+    });
+    if (pushHistory && tabHistory[tabHistory.length - 1] !== name) {
+      tabHistory.push(name);
+    }
+    if (name === 'mark') { populateSelects(); renderMarkTab(); }
+    if (name === 'reports') { populateSelects(); renderReports(); }
+  }
+
+  function goBack() {
+    if (tabHistory.length > 1) {
+      tabHistory.pop();
+      const prev = tabHistory[tabHistory.length - 1];
+      switchTab(prev, null, false);
+      showToast('ආපසු ගියා');
+    } else if (currentTab !== 'classes') {
+      switchTab('classes', null, false);
+    } else {
+      showToast('ඔබ දැනටමත් මුල් පිටුවේ (Classes) සිටී');
+    }
+  }
+
+  function updateStats() {
+    document.getElementById('statClasses').textContent = db.classes.length;
+    let totalStu = 0;
+    let totalSess = 0;
+    db.classes.forEach(c => {
+      totalStu += (db.students[c.id] || []).length;
+      totalSess += Object.keys(db.attendance[c.id] || {}).length;
+    });
+    document.getElementById('statStudents').textContent = totalStu;
+    document.getElementById('statSessions').textContent = totalSess;
+  }
+
+  function addClass() {
+    const name = document.getElementById('clsName').value.trim();
+    const schedule = document.getElementById('clsSchedule').value.trim();
+    if (!name) return showToast('පන්තියේ නම ඇතුළත් කරන්න!');
+    const id = uid();
+    db.classes.push({ id, name, schedule });
+    db.students[id] = [];
+    db.attendance[id] = {};
+    db.payments[id] = {};
+    db.collections[id] = [];
+    saveDB();
+    document.getElementById('clsName').value = '';
+    document.getElementById('clsSchedule').value = '';
+    renderClasses();
+    populateSelects();
+    showToast('පන්තිය සාර්ථකව සාදන ලදී!');
+  }
+
+  function deleteClass(id) {
+    if (!confirm('මෙම පන්තිය සහ එහි සියලුම දත්ත මකන්නද?')) return;
+    db.classes = db.classes.filter(c => c.id !== id);
+    delete db.students[id];
+    delete db.attendance[id];
+    delete db.payments[id];
+    delete db.collections[id];
+    saveDB();
+    renderClasses();
+    populateSelects();
+    showToast('පන්තිය මකා දමන ලදී');
+  }
+
+  function openClassForMark(id) {
+    populateSelects();
+    document.getElementById('markClassSelect').value = id;
+    switchTab('mark', null, true);
+  }
+
+  function renderClasses() {
+    const el = document.getElementById('classList');
+    if (!db.classes.length) {
+      el.innerHTML = '<div class="empty">තවම පන්ති එක් කර නැත. ඉහළින් නව පන්තියක් සාදන්න.</div>';
+      return;
+    }
+    el.innerHTML = db.classes.map(c => {
+      const count = (db.students[c.id] || []).length;
+      const totalCol = (db.collections[c.id] || []).reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
+      return `
+        <div class="class-item">
+          <div onclick="openClassForMark('${c.id}')" style="flex:1; cursor:pointer;">
+            <h3>${escapeHtml(c.name)}</h3>
+            <div class="class-meta">${escapeHtml(c.schedule || '-')} • ${count} Students • Total: Rs.${totalCol.toLocaleString()}</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sm btn-primary" onclick="openClassForMark('${c.id}')">Open</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteClass('${c.id}')">✕</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function populateSelects() {
+    const opts = db.classes.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+    ['markClassSelect', 'repClassSelect'].forEach(selId => {
+      const sel = document.getElementById(selId);
+      const prev = sel.value;
+      sel.innerHTML = opts || '<option value="">-- පන්ති නැත --</option>';
+      if (prev && db.classes.some(c => c.id === prev)) sel.value = prev;
+    });
+  }
+
+  function onMarkClassChange() {
+    const classId = document.getElementById('markClassSelect').value;
+    if (classId) {
+      const repSel = document.getElementById('repClassSelect');
+      if (repSel && db.classes.some(c => c.id === classId)) repSel.value = classId;
+    }
+    renderMarkTab();
+  }
+
+  function saveClassCollection() {
+    const classId = document.getElementById('markClassSelect').value;
+    if (!classId) return showToast('මුලින්ම පන්තියක් තෝරන්න!');
+    const date = document.getElementById('colDate').value || document.getElementById('markDate').value || todayStr();
+    const amount = parseFloat(document.getElementById('colAmount').value);
+    const note = document.getElementById('colNote').value.trim();
+    if (isNaN(amount) || amount <= 0) return showToast('වලංගු මුදලක් (Amount) ඇතුළත් කරන්න!');
+    db.collections[classId] = db.collections[classId] || [];
+    db.collections[classId].push({ id: uid(), date, amount, note: note || 'Class Collection' });
+    db.collections[classId].sort((a, b) => b.date.localeCompare(a.date));
+    saveDB();
+    document.getElementById('colAmount').value = '';
+    document.getElementById('colNote').value = '';
+    renderRecentCollections(classId);
+    renderClasses();
+    showToast(`Rs. ${amount.toLocaleString()} Database එකට Save වුණා!`);
+  }
+
+  function deleteCollection(classId, colId) {
+    if (!confirm('මෙම මුදල් සටහන මකන්නද?')) return;
+    db.collections[classId] = (db.collections[classId] || []).filter(x => x.id !== colId);
+    saveDB();
+    renderRecentCollections(classId);
+    renderClasses();
+    showToast('මුදල් සටහන මකා දමන ලදී');
+  }
+
+  function renderRecentCollections(classId) {
+    const box = document.getElementById('recentCollections');
+    if (!classId) { box.innerHTML = ''; return; }
+    const list = (db.collections[classId] || []).slice(0, 5);
+    if (!list.length) {
+      box.innerHTML = '<div style="font-size:0.78rem; color:#64748b; text-align:center;">තවම මුදල් එකතු කිරීම් සටහන් කර නැත.</div>';
+      return;
+    }
+    box.innerHTML = '<div style="font-size:0.76rem; font-weight:700; color:#312e81; margin-bottom:4px;">මෑතකදී Save කළ මුදල්:</div>' +
+      list.map(x => `
+        <div class="collection-list-item">
+          <div><strong>${escapeHtml(x.date)}</strong> • ${escapeHtml(x.note || '')}</div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <strong style="color:#16a34a;">Rs. ${parseFloat(x.amount).toLocaleString()}</strong>
+            <button class="btn btn-sm btn-danger" style="padding:3px 7px; font-size:0.7rem;" onclick="deleteCollection('${classId}','${x.id}')">✕</button>
+          </div>
+        </div>
+      `).join('');
+  }
+
+  function addStudent() {
+    const classId = document.getElementById('markClassSelect').value;
+    if (!classId) return showToast('මුලින්ම පන්තියක් තෝරන්න!');
+    const name = document.getElementById('stuName').value.trim();
+    const phone = document.getElementById('stuPhone').value.trim();
+    if (!name) return showToast('ළමයාගේ නම ඇතුළත් කරන්න!');
+    db.students[classId] = db.students[classId] || [];
+    db.students[classId].push({ id: uid(), name, phone });
+    saveDB();
+    document.getElementById('stuName').value = '';
+    document.getElementById('stuPhone').value = '';
+    renderMarkTab();
+    showToast('ළමයා එක් කරන ලදී!');
+  }
+
+  function deleteStudent(classId, stuId) {
+    if (!confirm('මෙම ළමයා ඉවත් කරන්නද?')) return;
+    db.students[classId] = (db.students[classId] || []).filter(s => s.id !== stuId);
+    saveDB();
+    renderMarkTab();
+  }
+
+  function toggleAtt(classId, date, stuId) {
+    db.attendance[classId] = db.attendance[classId] || {};
+    db.attendance[classId][date] = db.attendance[classId][date] || {};
+    const cur = !!db.attendance[classId][date][stuId];
+    db.attendance[classId][date][stuId] = !cur;
+    saveDB();
+    renderMarkTab();
+  }
+
+  function togglePayTick(classId, month, stuId) {
+    db.payments[classId] = db.payments[classId] || {};
+    db.payments[classId][month] = db.payments[classId][month] || {};
+    const cur = isStudentPaid(db.payments[classId][month][stuId]);
+    db.payments[classId][month][stuId] = !cur;
+    saveDB();
+    renderMarkTab();
+  }
+
+  function markAllPresent() {
+    const classId = document.getElementById('markClassSelect').value;
+    const date = document.getElementById('markDate').value;
+    if (!classId || !date) return;
+    db.attendance[classId] = db.attendance[classId] || {};
+    db.attendance[classId][date] = db.attendance[classId][date] || {};
+    (db.students[classId] || []).forEach(s => {
+      db.attendance[classId][date][s.id] = true;
+    });
+    saveDB();
+    renderMarkTab();
+    showToast('සියලු ළමුන් Present ලෙස සලකුණු කළා!');
+  }
+
+  function renderMarkTab() {
+    const classId = document.getElementById('markClassSelect').value;
+    const date = document.getElementById('markDate').value || todayStr();
+    const month = document.getElementById('markMonth').value || monthStr();
+    const colDateEl = document.getElementById('colDate');
+    if (colDateEl && !colDateEl.value) colDateEl.value = date;
+
+    renderRecentCollections(classId);
+
+    const el = document.getElementById('studentMarkList');
+    if (!classId) {
+      el.innerHTML = '<div class="empty">පළමුව පන්ති (Classes) tab එකෙන් පන්තියක් සාදන්න.</div>';
+      return;
+    }
+    const students = db.students[classId] || [];
+    if (!students.length) {
+      el.innerHTML = '<div class="empty">මෙම පන්තියට තවම ළමුන් එක් කර නැත.</div>';
+      return;
+    }
+    const attMap = (db.attendance[classId] && db.attendance[classId][date]) || {};
+    const payMap = (db.payments[classId] && db.payments[classId][month]) || {};
+
+    el.innerHTML = students.map(s => {
+      const present = !!attMap[s.id];
+      const paid = isStudentPaid(payMap[s.id]);
+      return `
+        <div class="student-row">
+          <div class="student-info">
+            <strong>${escapeHtml(s.name)}</strong>
+            <span>${escapeHtml(s.phone || '')}</span>
+          </div>
+          <div class="toggles">
+            <span class="chip ${present ? 'present' : 'absent'}" onclick="toggleAtt('${classId}','${date}','${s.id}')">
+              ${present ? '✓ Present' : '✕ Absent'}
+            </span>
+            <span class="chip ${paid ? 'paid' : 'unpaid'}" onclick="togglePayTick('${classId}','${month}','${s.id}')">
+              ${paid ? '☑ Paid' : '☐ Unpaid'}
+            </span>
+            <button class="btn btn-sm btn-outline" style="padding:4px 7px;" onclick="deleteStudent('${classId}','${s.id}')">🗑</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function getFilteredDates(classId, from, to) {
+    const allDates = Object.keys(db.attendance[classId] || {}).sort();
+    return allDates.filter(d => (!from || d >= from) && (!to || d <= to));
+  }
+
+  function getFilteredCollections(classId, from, to) {
+    return (db.collections[classId] || [])
+      .filter(x => (!from || x.date >= from) && (!to || x.date <= to))
+      .sort((a, b) => a.date.localeCompare(b.date));
+  }
+
+  function renderReports() {
+    const classId = document.getElementById('repClassSelect').value;
+    const from = document.getElementById('repFrom').value;
+    const to = document.getElementById('repTo').value;
+    const month = document.getElementById('repMonth').value || monthStr();
+    const tbody = document.getElementById('repTbody');
+    const colTbody = document.getElementById('repColTbody');
+    const summary = document.getElementById('repSummary');
+    const datesEl = document.getElementById('repDates');
+
+    if (!classId) {
+      summary.textContent = 'පන්තියක් තෝරන්න.';
+      datesEl.textContent = '';
+      tbody.innerHTML = '';
+      colTbody.innerHTML = '';
+      return;
+    }
+
+    const cls = db.classes.find(c => c.id === classId);
+    document.getElementById('repHeaderTitle').textContent = `Easy Maths with Chathura — ${cls ? cls.name : ''}`;
+
+    const dates = getFilteredDates(classId, from, to);
+    const cols = getFilteredCollections(classId, from, to);
+    const totalCollected = cols.reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
+    const students = db.students[classId] || [];
+    const payMap = (db.payments[classId] && db.payments[classId][month]) || {};
+    let paidCount = 0;
+
+    colTbody.innerHTML = cols.length
+      ? cols.map(x => `
+          <tr>
+            <td><strong>${escapeHtml(x.date)}</strong></td>
+            <td>${escapeHtml(x.note || '')}</td>
+            <td><strong style="color:#16a34a;">Rs. ${parseFloat(x.amount).toLocaleString()}</strong></td>
+          </tr>
+        `).join('') + `
+          <tr style="background:#f8fafc;">
+            <td colspan="2"><strong>මුළු එකතුව (Total Collection)</strong></td>
+            <td><strong style="color:#312e81;">Rs. ${totalCollected.toLocaleString()}</strong></td>
+          </tr>
+        `
+      : '<tr><td colspan="3" style="text-align:center; color:#64748b;">තෝරාගත් කාල පරාසය තුළ මුදල් සටහන් නැත.</td></tr>';
+
+    tbody.innerHTML = students.map(s => {
+      const attendedDates = dates.filter(d => db.attendance[classId][d] && db.attendance[classId][d][s.id]);
+      const attended = attendedDates.length;
+      const paid = isStudentPaid(payMap[s.id]);
+      if (paid) paidCount++;
+      const pct = dates.length ? Math.round((attended / dates.length) * 100) : 0;
+
+      return `
+        <tr>
+          <td><strong>${escapeHtml(s.name)}</strong><br/><span style="font-size:0.72rem;color:#64748b;">${escapeHtml(s.phone || '')}</span></td>
+          <td>${attended} / ${dates.length} <span class="badge ${pct >= 75 ? 'badge-ok' : 'badge-warn'}">${pct}%</span></td>
+          <td style="font-size:0.73rem; color:#334155;">${attendedDates.length ? attendedDates.join(', ') : '-'}</td>
+          <td><span class="badge ${paid ? 'badge-ok' : 'badge-no'}">${paid ? '☑ Paid' : '☐ Unpaid'}</span></td>
+        </tr>
+      `;
+    }).join('');
+
+    summary.innerHTML = `
+      <strong>පැවැත්වූ දින:</strong> ${dates.length} &nbsp;|&nbsp;
+      <strong>ළමුන්:</strong> ${students.length} &nbsp;|&nbsp;
+      <strong>ගෙවූ Tick (${month}):</strong> ${paidCount}/${students.length}<br/>
+      <strong>තෝරාගත් කාලය තුළ මුළු එකතුව:</strong> <span style="color:#16a34a; font-weight:800;">Rs. ${totalCollected.toLocaleString()}</span>
+    `;
+    datesEl.innerHTML = dates.length
+      ? `<strong>පන්ති පැවැත්වූ දින:</strong> ${dates.join(', ')}`
+      : 'තෝරාගත් කාල පරාසය තුළ පැවැත්වූ දින සටහන් වී නැත.';
+  }
+
+  function exportCSV() {
+    const classId = document.getElementById('repClassSelect').value;
+    if (!classId) return showToast('පන්තියක් තෝරන්න!');
+    const cls = db.classes.find(c => c.id === classId);
+    const from = document.getElementById('repFrom').value;
+    const to = document.getElementById('repTo').value;
+    const month = document.getElementById('repMonth').value || monthStr();
+    const dates = getFilteredDates(classId, from, to);
+    const cols = getFilteredCollections(classId, from, to);
+    const students = db.students[classId] || [];
+    const payMap = (db.payments[classId] && db.payments[classId][month]) || {};
+
+    let csv = `Class Collections (${from || 'Start'} to ${to || 'End'})\nDate,Note,Amount (Rs.)\n`;
+    cols.forEach(x => { csv += `"${x.date}","${x.note || ''}",${x.amount}\n`; });
+    const totalCol = cols.reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
+    csv += `Total,,${totalCol}\n\n`;
+
+    csv += `Class,Student Name,Phone,Days Attended,Total Days,Attended Dates,Payment (${month})\n`;
+    students.forEach(s => {
+      const attendedDates = dates.filter(d => db.attendance[classId][d] && db.attendance[classId][d][s.id]);
+      const paid = isStudentPaid(payMap[s.id]) ? 'Paid' : 'Unpaid';
+      csv += `"${cls.name}","${s.name}","${s.phone || ''}",${attendedDates.length},${dates.length},"${attendedDates.join(' | ')}",${paid}\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `EasyMaths_${cls.name.replace(/\s+/g,'_')}_${month}.csv`;
+    a.click();
+    showToast('CSV file downloaded!');
+  }
+
+  function downloadBackup() {
+    const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `EasyMaths_Backup_${todayStr()}.json`;
+    a.click();
+    showToast('Backup file downloaded!');
+  }
+
+  function restoreBackup(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        if (!data.classes) throw new Error('Invalid');
+        db = data;
+        db.collections = db.collections || {};
+        saveDB();
+        renderClasses();
+        populateSelects();
+        showToast('Backup සාර්ථකව Restore කරන ලදී!');
+      } catch {
+        showToast('වලංගු JSON backup file එකක් තෝරන්න!');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function toggleLang() {
+    lang = lang === 'si' ? 'en' : 'si';
+    document.getElementById('langBtn').textContent = lang === 'si' ? 'EN / සිං' : 'සිං / EN';
+    const map = {
+      si: {
+        classes: 'පන්ති (Classes)', students: 'ළමුන් (Students)', sessions: 'දින (Sessions)',
+        navClasses: 'පන්ති', navMark: 'ලකුණු', navReports: 'වාර්තා', navSettings: 'Backup'
+      },
+      en: {
+        classes: 'Classes', students: 'Students', sessions: 'Sessions',
+        navClasses: 'Classes', navMark: 'Mark', navReports: 'Reports', navSettings: 'Backup'
+      }
+    };
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (map[lang][k]) el.textContent = map[lang][k];
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, s => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[s]));
+  }
+
+  // Init defaults
+  document.getElementById('markDate').value = todayStr();
+  document.getElementById('colDate').value = todayStr();
+  document.getElementById('markMonth').value = monthStr();
+  document.getElementById('repMonth').value = monthStr();
+  const firstOfMonth = monthStr() + '-01';
+  document.getElementById('repFrom').value = firstOfMonth;
+  document.getElementById('repTo').value = todayStr();
+
+  updateStats();
+  renderClasses();
+  populateSelects();
+</script>
+</body>
+</html>
