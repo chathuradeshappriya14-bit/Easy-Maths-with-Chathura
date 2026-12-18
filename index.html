@@ -39,7 +39,7 @@
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-light));
       color: #fff;
-      padding: 16px 16px 14px;
+      padding: 14px 16px;
       position: sticky;
       top: 0;
       z-index: 40;
@@ -51,16 +51,41 @@
       align-items: center;
       gap: 8px;
     }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .back-btn {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.32);
+      color: #fff;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .back-btn:active { transform: scale(0.96); }
     .brand h1 {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 700;
       letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .brand p {
       margin: 2px 0 0;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       opacity: 0.88;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .lang-pill {
       background: rgba(255,255,255,0.18);
@@ -71,11 +96,36 @@
       font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
+      flex-shrink: 0;
     }
     main {
       max-width: 780px;
       margin: 0 auto;
       padding: 14px;
+    }
+    .page-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .page-back {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(15,23,42,0.05);
+    }
+    .page-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #334155;
+      text-align: right;
     }
     .card {
       background: var(--card);
@@ -93,6 +143,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .stats-grid {
       display: grid;
@@ -183,17 +235,17 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 10px 0;
+      padding: 11px 0;
       border-bottom: 1px solid var(--border);
     }
     .student-row:last-child { border-bottom: none; }
-    .student-info strong { display: block; font-size: 0.92rem; }
+    .student-info strong { display: block; font-size: 0.94rem; }
     .student-info span { font-size: 0.76rem; color: var(--muted); }
-    .toggles { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .toggles { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
     .chip {
-      padding: 6px 10px;
+      padding: 7px 11px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 700;
       border: 1px solid var(--border);
       cursor: pointer;
@@ -203,8 +255,23 @@
     .chip.absent { background: var(--danger-bg); color: var(--danger); border-color: #fca5a5; }
     .chip.paid { background: #dbeafe; color: #1d4ed8; border-color: #93c5fd; }
     .chip.unpaid { background: var(--warning-bg); color: var(--warning); border-color: #fcd34d; }
+    .collection-box {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .collection-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+    .collection-list-item:last-child { border-bottom: none; }
     .table-wrap { overflow-x: auto; margin-top: 8px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
     th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
     th { background: #f1f5f9; color: var(--primary); font-weight: 700; }
     .badge {
@@ -246,7 +313,7 @@
     .nav-icon { font-size: 1.2rem; }
     .section { display: none; }
     .section.active { display: block; }
-    .empty { text-align: center; color: var(--muted); padding: 18px 8px; font-size: 0.86rem; }
+    .empty { text-align: center; color: var(--muted); padding: 16px 8px; font-size: 0.85rem; }
     .toast {
       position: fixed;
       bottom: 78px;
@@ -265,7 +332,7 @@
     }
     .toast.show { opacity: 1; }
     @media print {
-      header, .bottom-nav, .no-print { display: none !important; }
+      header, .bottom-nav, .no-print, .page-bar { display: none !important; }
       body { background: #fff; padding: 0; }
       .card { box-shadow: none; border: 1px solid #ccc; }
       .section { display: block !important; }
@@ -277,9 +344,12 @@
 
 <header>
   <div class="header-top">
-    <div class="brand">
-      <h1>Easy Maths with Chathura</h1>
-      <p id="subTitle">Easy Maths • Class & Attendance Manager</p>
+    <div class="header-left">
+      <button class="back-btn no-print" onclick="goBack()" id="headerBackBtn">← Back</button>
+      <div class="brand">
+        <h1>Easy Maths with Chathura</h1>
+        <p id="subTitle">Easy Maths • Class & Attendance Manager</p>
+      </div>
     </div>
     <button class="lang-pill" onclick="toggleLang()" id="langBtn">EN / සිං</button>
   </div>
@@ -304,20 +374,16 @@
 
   <!-- TAB 1: CLASSES -->
   <section id="tab-classes" class="section active">
+    <div class="page-bar">
+      <button class="page-back" onclick="goBack()">← ආපසු (Back)</button>
+      <div class="page-title">1. පන්ති (Classes)</div>
+    </div>
     <div class="card">
       <div class="card-title"><span data-i18n="addClassTitle">නව පන්තියක් එක් කරන්න (Add Class Profile)</span></div>
       <label data-i18n="className">පන්තියේ නම (Class Name)</label>
       <input type="text" id="clsName" placeholder="උදා: Grade 10 Maths - Polonnaruwa" />
-      <div class="row-2">
-        <div>
-          <label data-i18n="classDay">දිනය / වේලාව (Schedule)</label>
-          <input type="text" id="clsSchedule" placeholder="Sat 8.00 AM" />
-        </div>
-        <div>
-          <label data-i18n="classFee">මාසික ගාස්තුව (Rs.)</label>
-          <input type="number" id="clsFee" placeholder="1500" />
-        </div>
-      </div>
+      <label data-i18n="classDay">දිනය / වේලාව (Schedule)</label>
+      <input type="text" id="clsSchedule" placeholder="උදා: Sat 8.00 AM" />
       <button class="btn btn-primary" onclick="addClass()" data-i18n="saveClass">+ පන්තිය සාදන්න (Create Class)</button>
     </div>
 
@@ -327,12 +393,16 @@
     </div>
   </section>
 
-  <!-- TAB 2: ATTENDANCE & PAYMENTS -->
+  <!-- TAB 2: ATTENDANCE, STUDENT PAYMENT TICK & CLASS COLLECTION -->
   <section id="tab-mark" class="section">
+    <div class="page-bar">
+      <button class="page-back" onclick="goBack()">← ආපසු (Back)</button>
+      <div class="page-title">2. ලකුණු & එකතු වූ මුදල්</div>
+    </div>
     <div class="card">
-      <div class="card-title"><span data-i18n="selectClassMark">පන්තිය සහ දිනය තෝරන්න</span></div>
+      <div class="card-title"><span data-i18n="selectClassMark">පන්තිය, දිනය සහ මාසය තෝරන්න</span></div>
       <label data-i18n="classLbl">පන්තිය (Class)</label>
-      <select id="markClassSelect" onchange="renderMarkTab()"></select>
+      <select id="markClassSelect" onchange="onMarkClassChange()"></select>
       <div class="row-2">
         <div>
           <label data-i18n="dateLbl">පන්ති දිනය (Class Date)</label>
@@ -343,6 +413,30 @@
           <input type="month" id="markMonth" onchange="renderMarkTab()" />
         </div>
       </div>
+    </div>
+
+    <!-- Class Total Collection Card (Manual Amount Update per Day or 4-Day Cycle) -->
+    <div class="card collection-box">
+      <div class="card-title" style="color:#312e81;">
+        <span>💰 පන්තියට එකතු වූ මුදල Update කරන්න (Class Total)</span>
+      </div>
+      <p style="font-size:0.78rem; color:#475569; margin:0 0 8px;">
+        එක් එක් ළමයාගේ amount දාන්න අවශ්‍ය නැහැ. දවසකට හෝ දවස් 4ක් සම්පූර්ණ වුණාම මුළු පන්තියෙන් එකතු වුණු ගාණ මෙතැනින් manually update කරන්න.
+      </p>
+      <div class="row-2">
+        <div>
+          <label>දිනය (Date)</label>
+          <input type="date" id="colDate" />
+        </div>
+        <div>
+          <label>එකතු වූ මුදල (Rs.)</label>
+          <input type="number" id="colAmount" placeholder="උදා: 12000" />
+        </div>
+      </div>
+      <label>විස්තරය (Note - Optional)</label>
+      <input type="text" id="colNote" placeholder="උදා: දින 4ක එකතුව / Day 1 Collection" />
+      <button class="btn btn-primary" onclick="saveClassCollection()">💾 මුළු මුදල Database එකට Save කරන්න</button>
+      <div id="recentCollections" style="margin-top:10px;"></div>
     </div>
 
     <div class="card" id="addStudentCard">
@@ -356,7 +450,7 @@
 
     <div class="card">
       <div class="card-title">
-        <span data-i18n="markListTitle">පැමිණීම & ගෙවීම් ලකුණු කරන්න</span>
+        <span data-i18n="markListTitle">පැමිණීම & ගෙවීම් Tick (Paid / Unpaid)</span>
         <button class="btn btn-sm btn-success" onclick="markAllPresent()" data-i18n="allPresent">සැමට Present</button>
       </div>
       <div id="studentMarkList"></div>
@@ -365,6 +459,10 @@
 
   <!-- TAB 3: REPORTS & DATABASE -->
   <section id="tab-reports" class="section">
+    <div class="page-bar">
+      <button class="page-back" onclick="goBack()">← ආපසු (Back)</button>
+      <div class="page-title">3. වාර්තා (Full Details)</div>
+    </div>
     <div class="card no-print">
       <div class="card-title"><span data-i18n="filterTitle">වාර්තා පෙරා බලන්න (Filter Database)</span></div>
       <label data-i18n="classLbl">පන්තිය (Class)</label>
@@ -379,7 +477,7 @@
           <input type="date" id="repTo" onchange="renderReports()" />
         </div>
       </div>
-      <label data-i18n="payMonthFilter">ගෙවීම් මාසය (Payment Month)</label>
+      <label data-i18n="payMonthFilter">ගෙවීම් Tick මාසය (Payment Tick Month)</label>
       <input type="month" id="repMonth" onchange="renderReports()" />
       <div class="row-2" style="margin-top:4px;">
         <button class="btn btn-outline" onclick="exportCSV()">📥 CSV Export</button>
@@ -389,17 +487,34 @@
 
     <div class="card" id="reportOutput">
       <div class="card-title">
-        <span id="repHeaderTitle">Easy Maths with Chathura - Report</span>
+        <span id="repHeaderTitle">Easy Maths with Chathura - Full Report</span>
       </div>
-      <div id="repSummary" style="font-size:0.84rem; color:#334155; margin-bottom:10px;"></div>
+      <div id="repSummary" style="font-size:0.84rem; color:#334155; margin-bottom:10px; line-height:1.5;"></div>
       <div id="repDates" style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;"></div>
+
+      <h4 style="margin:12px 0 6px; font-size:0.9rem; color:var(--primary);">1. එකතු වූ මුදල් වාර්තාව (Total Collections in Date Range)</h4>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>දිනය (Date)</th>
+              <th>විස්තරය (Note)</th>
+              <th>මුදල (Rs.)</th>
+            </tr>
+          </thead>
+          <tbody id="repColTbody"></tbody>
+        </table>
+      </div>
+
+      <h4 style="margin:16px 0 6px; font-size:0.9rem; color:var(--primary);">2. ළමයින්ගේ පැමිණීම සහ ගෙවීම් Tick විස්තර (Student Details)</h4>
       <div class="table-wrap">
         <table id="repTable">
           <thead>
             <tr>
               <th data-i18n="thName">ළමයාගේ නම</th>
               <th data-i18n="thAtt">පැමිණීම</th>
-              <th data-i18n="thPay">ගෙවීම</th>
+              <th data-i18n="thAttDates">පැමිණි දින</th>
+              <th data-i18n="thPay">ගෙවීම (Tick)</th>
             </tr>
           </thead>
           <tbody id="repTbody"></tbody>
@@ -410,6 +525,10 @@
 
   <!-- TAB 4: BACKUP & SETTINGS -->
   <section id="tab-settings" class="section">
+    <div class="page-bar">
+      <button class="page-back" onclick="goBack()">← ආපසු (Back)</button>
+      <div class="page-title">4. Backup & Settings</div>
+    </div>
     <div class="card">
       <div class="card-title"><span>Data Backup & Restore</span></div>
       <p style="font-size:0.82rem; color:var(--muted); margin-top:0;">
@@ -423,7 +542,7 @@
       <div class="card-title"><span>Easy Maths with Chathura</span></div>
       <p style="font-size:0.82rem; color:var(--muted); margin:0;">
         Short Name: <strong>Easy Maths</strong><br/>
-        Version: 1.0 (Offline-ready Mobile Web App / PWA)<br/>
+        Version: 2.0 (Simple Tick + Class Total Collection Database)<br/>
         Tip: Chrome menu (⋮) → <strong>Add to Home screen</strong> මගින් App එකක් ලෙස Install කරන්න.
       </p>
     </div>
@@ -431,19 +550,19 @@
 </main>
 
 <nav class="bottom-nav no-print">
-  <button class="nav-btn active" onclick="switchTab('classes', this)">
+  <button class="nav-btn active" data-tab="classes" onclick="switchTab('classes', this)">
     <span class="nav-icon">🏫</span>
     <span data-i18n="navClasses">පන්ති</span>
   </button>
-  <button class="nav-btn" onclick="switchTab('mark', this)">
+  <button class="nav-btn" data-tab="mark" onclick="switchTab('mark', this)">
     <span class="nav-icon">✅</span>
     <span data-i18n="navMark">ලකුණු</span>
   </button>
-  <button class="nav-btn" onclick="switchTab('reports', this)">
+  <button class="nav-btn" data-tab="reports" onclick="switchTab('reports', this)">
     <span class="nav-icon">📊</span>
     <span data-i18n="navReports">වාර්තා</span>
   </button>
-  <button class="nav-btn" onclick="switchTab('settings', this)">
+  <button class="nav-btn" data-tab="settings" onclick="switchTab('settings', this)">
     <span class="nav-icon">⚙️</span>
     <span data-i18n="navSettings">Backup</span>
   </button>
@@ -454,12 +573,17 @@
 <script>
   const DB_KEY = 'easy_maths_chathura_db_v1';
   let lang = 'si';
+  let currentTab = 'classes';
+  let tabHistory = ['classes'];
+
   let db = JSON.parse(localStorage.getItem(DB_KEY) || 'null') || {
     classes: [],
     students: {},     // { classId: [{ id, name, phone }] }
     attendance: {},   // { classId: { "YYYY-MM-DD": { studentId: true/false } } }
-    payments: {}      // { classId: { "YYYY-MM": { studentId: true/false } } }
+    payments: {},     // { classId: { "YYYY-MM": { studentId: true/false } } }
+    collections: {}   // { classId: [{ id, date, amount, note }] }
   };
+  db.collections = db.collections || {};
 
   function saveDB() {
     localStorage.setItem(DB_KEY, JSON.stringify(db));
@@ -470,7 +594,7 @@
     const t = document.getElementById('toast');
     t.textContent = msg;
     t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2000);
+    setTimeout(() => t.classList.remove('show'), 2200);
   }
 
   function uid() {
@@ -485,13 +609,38 @@
     return new Date().toISOString().slice(0, 7);
   }
 
-  function switchTab(name, btn) {
+  function isStudentPaid(val) {
+    if (!val) return false;
+    if (typeof val === 'boolean') return val;
+    if (typeof val === 'object') return val.status === 'paid' || val.status === 'partial' || (parseFloat(val.amount || 0) > 0);
+    return false;
+  }
+
+  function switchTab(name, btn, pushHistory = true) {
+    currentTab = name;
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
     document.getElementById('tab-' + name).classList.add('active');
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-tab') === name);
+    });
+    if (pushHistory && tabHistory[tabHistory.length - 1] !== name) {
+      tabHistory.push(name);
+    }
     if (name === 'mark') { populateSelects(); renderMarkTab(); }
     if (name === 'reports') { populateSelects(); renderReports(); }
+  }
+
+  function goBack() {
+    if (tabHistory.length > 1) {
+      tabHistory.pop();
+      const prev = tabHistory[tabHistory.length - 1];
+      switchTab(prev, null, false);
+      showToast('ආපසු ගියා');
+    } else if (currentTab !== 'classes') {
+      switchTab('classes', null, false);
+    } else {
+      showToast('ඔබ දැනටමත් මුල් පිටුවේ (Classes) සිටී');
+    }
   }
 
   function updateStats() {
@@ -509,17 +658,16 @@
   function addClass() {
     const name = document.getElementById('clsName').value.trim();
     const schedule = document.getElementById('clsSchedule').value.trim();
-    const fee = document.getElementById('clsFee').value.trim();
     if (!name) return showToast('පන්තියේ නම ඇතුළත් කරන්න!');
     const id = uid();
-    db.classes.push({ id, name, schedule, fee });
+    db.classes.push({ id, name, schedule });
     db.students[id] = [];
     db.attendance[id] = {};
     db.payments[id] = {};
+    db.collections[id] = [];
     saveDB();
     document.getElementById('clsName').value = '';
     document.getElementById('clsSchedule').value = '';
-    document.getElementById('clsFee').value = '';
     renderClasses();
     populateSelects();
     showToast('පන්තිය සාර්ථකව සාදන ලදී!');
@@ -531,6 +679,7 @@
     delete db.students[id];
     delete db.attendance[id];
     delete db.payments[id];
+    delete db.collections[id];
     saveDB();
     renderClasses();
     populateSelects();
@@ -540,7 +689,7 @@
   function openClassForMark(id) {
     populateSelects();
     document.getElementById('markClassSelect').value = id;
-    switchTab('mark', document.querySelectorAll('.nav-btn')[1]);
+    switchTab('mark', null, true);
   }
 
   function renderClasses() {
@@ -551,11 +700,12 @@
     }
     el.innerHTML = db.classes.map(c => {
       const count = (db.students[c.id] || []).length;
+      const totalCol = (db.collections[c.id] || []).reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
       return `
         <div class="class-item">
           <div onclick="openClassForMark('${c.id}')" style="flex:1; cursor:pointer;">
             <h3>${escapeHtml(c.name)}</h3>
-            <div class="class-meta">${escapeHtml(c.schedule || '-')} • Rs.${escapeHtml(c.fee || '0')} • ${count} Students</div>
+            <div class="class-meta">${escapeHtml(c.schedule || '-')} • ${count} Students • Total: Rs.${totalCol.toLocaleString()}</div>
           </div>
           <div style="display:flex; gap:6px;">
             <button class="btn btn-sm btn-primary" onclick="openClassForMark('${c.id}')">Open</button>
@@ -574,6 +724,62 @@
       sel.innerHTML = opts || '<option value="">-- පන්ති නැත --</option>';
       if (prev && db.classes.some(c => c.id === prev)) sel.value = prev;
     });
+  }
+
+  function onMarkClassChange() {
+    const classId = document.getElementById('markClassSelect').value;
+    if (classId) {
+      const repSel = document.getElementById('repClassSelect');
+      if (repSel && db.classes.some(c => c.id === classId)) repSel.value = classId;
+    }
+    renderMarkTab();
+  }
+
+  function saveClassCollection() {
+    const classId = document.getElementById('markClassSelect').value;
+    if (!classId) return showToast('මුලින්ම පන්තියක් තෝරන්න!');
+    const date = document.getElementById('colDate').value || document.getElementById('markDate').value || todayStr();
+    const amount = parseFloat(document.getElementById('colAmount').value);
+    const note = document.getElementById('colNote').value.trim();
+    if (isNaN(amount) || amount <= 0) return showToast('වලංගු මුදලක් (Amount) ඇතුළත් කරන්න!');
+    db.collections[classId] = db.collections[classId] || [];
+    db.collections[classId].push({ id: uid(), date, amount, note: note || 'Class Collection' });
+    db.collections[classId].sort((a, b) => b.date.localeCompare(a.date));
+    saveDB();
+    document.getElementById('colAmount').value = '';
+    document.getElementById('colNote').value = '';
+    renderRecentCollections(classId);
+    renderClasses();
+    showToast(`Rs. ${amount.toLocaleString()} Database එකට Save වුණා!`);
+  }
+
+  function deleteCollection(classId, colId) {
+    if (!confirm('මෙම මුදල් සටහන මකන්නද?')) return;
+    db.collections[classId] = (db.collections[classId] || []).filter(x => x.id !== colId);
+    saveDB();
+    renderRecentCollections(classId);
+    renderClasses();
+    showToast('මුදල් සටහන මකා දමන ලදී');
+  }
+
+  function renderRecentCollections(classId) {
+    const box = document.getElementById('recentCollections');
+    if (!classId) { box.innerHTML = ''; return; }
+    const list = (db.collections[classId] || []).slice(0, 5);
+    if (!list.length) {
+      box.innerHTML = '<div style="font-size:0.78rem; color:#64748b; text-align:center;">තවම මුදල් එකතු කිරීම් සටහන් කර නැත.</div>';
+      return;
+    }
+    box.innerHTML = '<div style="font-size:0.76rem; font-weight:700; color:#312e81; margin-bottom:4px;">මෑතකදී Save කළ මුදල්:</div>' +
+      list.map(x => `
+        <div class="collection-list-item">
+          <div><strong>${escapeHtml(x.date)}</strong> • ${escapeHtml(x.note || '')}</div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <strong style="color:#16a34a;">Rs. ${parseFloat(x.amount).toLocaleString()}</strong>
+            <button class="btn btn-sm btn-danger" style="padding:3px 7px; font-size:0.7rem;" onclick="deleteCollection('${classId}','${x.id}')">✕</button>
+          </div>
+        </div>
+      `).join('');
   }
 
   function addStudent() {
@@ -607,10 +813,10 @@
     renderMarkTab();
   }
 
-  function togglePay(classId, month, stuId) {
+  function togglePayTick(classId, month, stuId) {
     db.payments[classId] = db.payments[classId] || {};
     db.payments[classId][month] = db.payments[classId][month] || {};
-    const cur = !!db.payments[classId][month][stuId];
+    const cur = isStudentPaid(db.payments[classId][month][stuId]);
     db.payments[classId][month][stuId] = !cur;
     saveDB();
     renderMarkTab();
@@ -634,6 +840,11 @@
     const classId = document.getElementById('markClassSelect').value;
     const date = document.getElementById('markDate').value || todayStr();
     const month = document.getElementById('markMonth').value || monthStr();
+    const colDateEl = document.getElementById('colDate');
+    if (colDateEl && !colDateEl.value) colDateEl.value = date;
+
+    renderRecentCollections(classId);
+
     const el = document.getElementById('studentMarkList');
     if (!classId) {
       el.innerHTML = '<div class="empty">පළමුව පන්ති (Classes) tab එකෙන් පන්තියක් සාදන්න.</div>';
@@ -646,9 +857,10 @@
     }
     const attMap = (db.attendance[classId] && db.attendance[classId][date]) || {};
     const payMap = (db.payments[classId] && db.payments[classId][month]) || {};
+
     el.innerHTML = students.map(s => {
       const present = !!attMap[s.id];
-      const paid = !!payMap[s.id];
+      const paid = isStudentPaid(payMap[s.id]);
       return `
         <div class="student-row">
           <div class="student-info">
@@ -659,8 +871,8 @@
             <span class="chip ${present ? 'present' : 'absent'}" onclick="toggleAtt('${classId}','${date}','${s.id}')">
               ${present ? '✓ Present' : '✕ Absent'}
             </span>
-            <span class="chip ${paid ? 'paid' : 'unpaid'}" onclick="togglePay('${classId}','${month}','${s.id}')">
-              ${paid ? 'Rs Paid' : 'Unpaid'}
+            <span class="chip ${paid ? 'paid' : 'unpaid'}" onclick="togglePayTick('${classId}','${month}','${s.id}')">
+              ${paid ? '☑ Paid' : '☐ Unpaid'}
             </span>
             <button class="btn btn-sm btn-outline" style="padding:4px 7px;" onclick="deleteStudent('${classId}','${s.id}')">🗑</button>
           </div>
@@ -674,12 +886,19 @@
     return allDates.filter(d => (!from || d >= from) && (!to || d <= to));
   }
 
+  function getFilteredCollections(classId, from, to) {
+    return (db.collections[classId] || [])
+      .filter(x => (!from || x.date >= from) && (!to || x.date <= to))
+      .sort((a, b) => a.date.localeCompare(b.date));
+  }
+
   function renderReports() {
     const classId = document.getElementById('repClassSelect').value;
     const from = document.getElementById('repFrom').value;
     const to = document.getElementById('repTo').value;
     const month = document.getElementById('repMonth').value || monthStr();
     const tbody = document.getElementById('repTbody');
+    const colTbody = document.getElementById('repColTbody');
     const summary = document.getElementById('repSummary');
     const datesEl = document.getElementById('repDates');
 
@@ -687,6 +906,7 @@
       summary.textContent = 'පන්තියක් තෝරන්න.';
       datesEl.textContent = '';
       tbody.innerHTML = '';
+      colTbody.innerHTML = '';
       return;
     }
 
@@ -694,33 +914,49 @@
     document.getElementById('repHeaderTitle').textContent = `Easy Maths with Chathura — ${cls ? cls.name : ''}`;
 
     const dates = getFilteredDates(classId, from, to);
+    const cols = getFilteredCollections(classId, from, to);
+    const totalCollected = cols.reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
     const students = db.students[classId] || [];
     const payMap = (db.payments[classId] && db.payments[classId][month]) || {};
     let paidCount = 0;
 
+    colTbody.innerHTML = cols.length
+      ? cols.map(x => `
+          <tr>
+            <td><strong>${escapeHtml(x.date)}</strong></td>
+            <td>${escapeHtml(x.note || '')}</td>
+            <td><strong style="color:#16a34a;">Rs. ${parseFloat(x.amount).toLocaleString()}</strong></td>
+          </tr>
+        `).join('') + `
+          <tr style="background:#f8fafc;">
+            <td colspan="2"><strong>මුළු එකතුව (Total Collection)</strong></td>
+            <td><strong style="color:#312e81;">Rs. ${totalCollected.toLocaleString()}</strong></td>
+          </tr>
+        `
+      : '<tr><td colspan="3" style="text-align:center; color:#64748b;">තෝරාගත් කාල පරාසය තුළ මුදල් සටහන් නැත.</td></tr>';
+
     tbody.innerHTML = students.map(s => {
-      let attended = 0;
-      dates.forEach(d => {
-        if (db.attendance[classId][d] && db.attendance[classId][d][s.id]) attended++;
-      });
-      const paid = !!payMap[s.id];
+      const attendedDates = dates.filter(d => db.attendance[classId][d] && db.attendance[classId][d][s.id]);
+      const attended = attendedDates.length;
+      const paid = isStudentPaid(payMap[s.id]);
       if (paid) paidCount++;
       const pct = dates.length ? Math.round((attended / dates.length) * 100) : 0;
+
       return `
         <tr>
           <td><strong>${escapeHtml(s.name)}</strong><br/><span style="font-size:0.72rem;color:#64748b;">${escapeHtml(s.phone || '')}</span></td>
           <td>${attended} / ${dates.length} <span class="badge ${pct >= 75 ? 'badge-ok' : 'badge-warn'}">${pct}%</span></td>
-          <td><span class="badge ${paid ? 'badge-ok' : 'badge-no'}">${paid ? 'Paid (' + month + ')' : 'Unpaid'}</span></td>
+          <td style="font-size:0.73rem; color:#334155;">${attendedDates.length ? attendedDates.join(', ') : '-'}</td>
+          <td><span class="badge ${paid ? 'badge-ok' : 'badge-no'}">${paid ? '☑ Paid' : '☐ Unpaid'}</span></td>
         </tr>
       `;
     }).join('');
 
-    const fee = parseFloat(cls && cls.fee ? cls.fee : 0);
     summary.innerHTML = `
       <strong>පැවැත්වූ දින:</strong> ${dates.length} &nbsp;|&nbsp;
       <strong>ළමුන්:</strong> ${students.length} &nbsp;|&nbsp;
-      <strong>ගෙවූ අය (${month}):</strong> ${paidCount}/${students.length} &nbsp;|&nbsp;
-      <strong>එකතුව:</strong> Rs. ${(paidCount * fee).toLocaleString()}
+      <strong>ගෙවූ Tick (${month}):</strong> ${paidCount}/${students.length}<br/>
+      <strong>තෝරාගත් කාලය තුළ මුළු එකතුව:</strong> <span style="color:#16a34a; font-weight:800;">Rs. ${totalCollected.toLocaleString()}</span>
     `;
     datesEl.innerHTML = dates.length
       ? `<strong>පන්ති පැවැත්වූ දින:</strong> ${dates.join(', ')}`
@@ -735,15 +971,20 @@
     const to = document.getElementById('repTo').value;
     const month = document.getElementById('repMonth').value || monthStr();
     const dates = getFilteredDates(classId, from, to);
+    const cols = getFilteredCollections(classId, from, to);
     const students = db.students[classId] || [];
     const payMap = (db.payments[classId] && db.payments[classId][month]) || {};
 
-    let csv = `Class,Student Name,Phone,Days Attended,Total Days,Payment (${month})\n`;
+    let csv = `Class Collections (${from || 'Start'} to ${to || 'End'})\nDate,Note,Amount (Rs.)\n`;
+    cols.forEach(x => { csv += `"${x.date}","${x.note || ''}",${x.amount}\n`; });
+    const totalCol = cols.reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
+    csv += `Total,,${totalCol}\n\n`;
+
+    csv += `Class,Student Name,Phone,Days Attended,Total Days,Attended Dates,Payment (${month})\n`;
     students.forEach(s => {
-      let att = 0;
-      dates.forEach(d => { if (db.attendance[classId][d] && db.attendance[classId][d][s.id]) att++; });
-      const paid = payMap[s.id] ? 'Paid' : 'Unpaid';
-      csv += `"${cls.name}","${s.name}","${s.phone || ''}",${att},${dates.length},${paid}\n`;
+      const attendedDates = dates.filter(d => db.attendance[classId][d] && db.attendance[classId][d][s.id]);
+      const paid = isStudentPaid(payMap[s.id]) ? 'Paid' : 'Unpaid';
+      csv += `"${cls.name}","${s.name}","${s.phone || ''}",${attendedDates.length},${dates.length},"${attendedDates.join(' | ')}",${paid}\n`;
     });
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const a = document.createElement('a');
@@ -771,6 +1012,7 @@
         const data = JSON.parse(ev.target.result);
         if (!data.classes) throw new Error('Invalid');
         db = data;
+        db.collections = db.collections || {};
         saveDB();
         renderClasses();
         populateSelects();
@@ -809,6 +1051,7 @@
 
   // Init defaults
   document.getElementById('markDate').value = todayStr();
+  document.getElementById('colDate').value = todayStr();
   document.getElementById('markMonth').value = monthStr();
   document.getElementById('repMonth').value = monthStr();
   const firstOfMonth = monthStr() + '-01';
